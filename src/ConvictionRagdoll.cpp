@@ -18,7 +18,7 @@
 //     the game's own limp sequence above right away (after one powered frame if the ragdoll was not already
 //     driven from the animation, as 0x7FF396 requires), and clears +0xC7E.
 //   * Takedowns (OnKilled damage type 2, i.e. melee) keep their paired animation unless Takedowns=1:
-//     AEAIPawn / AEAICitizenPawn OnKilled (+0x624) is chained (ConvictionNonLethal patches it first).
+//     AEAIPawn / AEAICitizenPawn OnKilled (+0x624) is chained (another mod may patch it first).
 //
 // Hit impulse: AEPawn +0x67C 0x556FAD applies a hit record {type +0, kind +1, location +8, impulse int +0x14,
 // bone +0x18, direction +0x1C, flags +0x28}: impulse x bone factor x 270 (cap 20000, 100000 for kind 3),
