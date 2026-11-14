@@ -156,6 +156,7 @@ struct Config {
 Config g_cfg;
 char g_dir[MAX_PATH];
 DWORD g_pid = 0;
+DWORD g_gameThread = 0;  // the thread that loaded the plugin
 
 void LoadConfig() {
     char ini[MAX_PATH], buf[64];
@@ -217,8 +218,16 @@ bool IsTarget(BYTE* pawn) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Per-pawn death state. Pointers are only compared, never followed.
+// Per-pawn death state. Pointers are only compared, never followed. Slots are taken and freed under
+// g_deathLock: anim updates may run on several threads (ThreadConfig AnimThread1..4), and OnKilled runs
+// on the game thread. One model is ticked by one thread at a time, so an entry's fields need no lock.
 // ---------------------------------------------------------------------------------------------
+SRWLOCK g_deathLock = SRWLOCK_INIT;
+struct DeathLock {
+    DeathLock() { AcquireSRWLockExclusive(&g_deathLock); }
+    ~DeathLock() { ReleaseSRWLockExclusive(&g_deathLock); }
+};
+
 struct Death {
     BYTE* pawn;
     BYTE* level;   // a pawn pointer reused in a new level is a new pawn
@@ -231,6 +240,7 @@ Death g_deaths[kMaxDeaths];
 int g_next = 0;
 
 Death* Find(BYTE* pawn, BYTE* level, bool create) {
+    DeathLock lock;
     for (Death& d : g_deaths)
         if (d.pawn == pawn) {
             if (d.level == level) return &d;
@@ -251,6 +261,7 @@ Death* Find(BYTE* pawn, BYTE* level, bool create) {
 }
 
 void Forget(BYTE* pawn) {
+    DeathLock lock;
     for (Death& d : g_deaths)
         if (d.pawn == pawn) d = Death{};
 }
@@ -276,7 +287,7 @@ void BeforeTick(BYTE* model) {
     BYTE* rag = PTR(pawn, ACTOR_Ragdoll);
     if (!rag || !level || !U32(pawn, ACTOR_XLevel) || !U32(pawn, ACTOR_Mesh)) return;
 
-    Death* d = Find(pawn, level, true);  // OnKilled and the tick both run on the game thread
+    Death* d = Find(pawn, level, true);
     if (d->stage >= 2) return;
     if (d->melee && !g_cfg.takedowns) {
         d->stage = 2;
@@ -390,13 +401,26 @@ void PollKey() {
     g_prevKey = down;
 }
 
-bool g_tickSeen = false;
+// Threads the anim model tick has run on (logged once each, so a log shows whether it is multi-threaded).
+volatile LONG g_tickThreads[4] = {};
+
+void NoteTickThread() {
+    LONG id = static_cast<LONG>(GetCurrentThreadId());
+    for (int i = 0; i < 4; ++i) {
+        LONG cur = g_tickThreads[i];
+        if (cur == id) return;
+        if (cur) continue;
+        cur = InterlockedCompareExchange(&g_tickThreads[i], id, 0);
+        if (cur == 0) {
+            Log("Anim model tick running on thread %ld (%d seen; game thread %lu)", id, i + 1, g_gameThread);
+            return;
+        }
+        if (cur == id) return;
+    }
+}
 
 void __fastcall Hook_AnimTick(BYTE* model, void* edx, double time, double dt) {
-    if (!g_tickSeen) {
-        g_tickSeen = true;
-        Log("Anim model tick running");
-    }
+    NoteTickThread();
     PollKey();
     if (Active()) {
         __try {
@@ -589,6 +613,7 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
         g_log = OpenLog(g_dir, "ConvictionRagdoll");
     }
     g_pid = GetCurrentProcessId();
+    g_gameThread = GetCurrentThreadId();
     LogSettings("ConvictionRagdoll 2 loaded");
     if (!Install()) {
         Log("Unsupported game build; nothing was changed");
@@ -600,13 +625,13 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
 
 // Re-reads this mod's INI and applies every setting that can change while the game runs.
 // Called by Conviction.Sync on the game thread, outside a running co-op match. Returns 1.
-// NoHitImpulse resets the ToggleKey state to the INI value. Log is start-up only.
+// A changed NoHitImpulse resets the ToggleKey state to the INI value. Log is start-up only.
 extern "C" __declspec(dllexport) int __cdecl ConvictionReload() {
     if (!g_dir[0]) return 1;  // not loaded into the game
-    bool log = g_cfg.log;
+    bool log = g_cfg.log, noImpulse = g_cfg.noImpulse;
     LoadConfig();
     g_cfg.log = log;
-    g_impulseOff = g_cfg.noImpulse;
+    if (g_cfg.noImpulse != noImpulse) g_impulseOff = g_cfg.noImpulse;
     LogSettings("Settings reloaded (Conviction.Sync)");
     if (g_verified > 0) InstallHooks();
     return 1;
