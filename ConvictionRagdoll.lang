@@ -13,7 +13,6 @@ da=ØJEBLIKKELIG RAGDOLL
 ru=РЭГДОЛЛ СРАЗУ
 uk=МИТТЄВИЙ РЕГДОЛ
 zh=即时布娃娃
-ar=ارتخاء فوري
 
 en=Guards go limp the moment they die. Optionally no bullet push.
 fr=Les gardes s'effondrent dès leur mort. En option, sans poussée des balles.
@@ -27,7 +26,6 @@ da=Vagter bliver slappe i det øjeblik, de dør. Valgfrit uden skub fra kugler.
 ru=Охранники обмякают в момент смерти. По желанию пули не толкают тела.
 uk=Охоронці обм’якають у мить смерті. За бажанням — без поштовху від куль.
 zh=守卫死亡瞬间即瘫软。可选关闭子弹推力。
-ar=يرتخي الحراس لحظة موتهم. ويمكن إلغاء دفع الرصاص.
 
 en=REALISTIC
 fr=RÉALISTE
@@ -41,7 +39,6 @@ da=REALISTISK
 ru=РЕАЛИЗМ
 uk=РЕАЛІЗМ
 zh=写实
-ar=واقعي
 
 en=Bodies drop at real gravity, no bullet push.
 fr=Les corps tombent à la gravité réelle, sans poussée des balles.
@@ -55,7 +52,6 @@ da=Lig falder med ægte tyngdekraft, uden skub fra kugler.
 ru=Тела падают с реальной гравитацией, пули их не толкают.
 uk=Тіла падають зі справжньою гравітацією, без поштовху від куль.
 zh=尸体按真实重力倒下，无子弹推力。
-ar=تسقط الجثث بجاذبية حقيقية، بلا دفع للرصاص.
 
 en=DEAD WEIGHT
 fr=POIDS MORT
@@ -69,7 +65,6 @@ da=DØDVÆGT
 ru=МЕРТВЫЙ ГРУЗ
 uk=МЕРТВА ВАГА
 zh=沉重
-ar=ثقل ميت
 
 en=Heavier still: bodies barely slide or flail.
 fr=Encore plus lourd : les corps glissent et gesticulent à peine.
@@ -83,7 +78,6 @@ da=Endnu tungere: lig glider og slingrer knap.
 ru=Еще тяжелее: тела почти не скользят и не болтаются.
 uk=Ще важче: тіла ледве ковзають і майже не метляються.
 zh=更加沉重：尸体几乎不滑动或乱甩。
-ar=أثقل أيضا: بالكاد تنزلق الجثث أو تتخبط.
 
 en=GAME PHYSICS
 fr=PHYSIQUE DU JEU
@@ -97,7 +91,6 @@ da=SPILLETS FYSIK
 ru=ФИЗИКА ИГРЫ
 uk=ФІЗИКА ГРИ
 zh=游戏物理
-ar=فيزياء اللعبة
 
 en=Instant ragdoll only. Bullets push bodies as in the game.
 fr=Ragdoll instantané seul. Les balles poussent les corps comme dans le jeu.
@@ -111,7 +104,6 @@ da=Kun øjeblikkelig ragdoll. Kugler skubber lig som i spillet.
 ru=Только мгновенный рэгдолл. Пули толкают тела как в игре.
 uk=Лише миттєвий регдол. Кулі штовхають тіла, як у грі.
 zh=仅即时布娃娃。子弹推动尸体与原版相同。
-ar=ارتخاء فوري فقط. الرصاص يدفع الجثث كما في اللعبة.
 
 en=DEATH
 fr=MORT
@@ -125,7 +117,6 @@ da=DØD
 ru=СМЕРТЬ
 uk=СМЕРТЬ
 zh=死亡
-ar=الموت
 
 en=IMPACTS
 fr=IMPACTS
@@ -139,7 +130,6 @@ da=NEDSLAG
 ru=ПОПАДАНИЯ
 uk=ВЛУЧАННЯ
 zh=冲击
-ar=الإصابات
 
 en=BODY PHYSICS
 fr=PHYSIQUE DES CORPS
@@ -153,7 +143,6 @@ da=LIGFYSIK
 ru=ФИЗИКА ТЕЛ
 uk=ФІЗИКА ТІЛ
 zh=尸体物理
-ar=فيزياء الجثث
 
 en=GENERAL
 fr=GÉNÉRAL
@@ -167,7 +156,6 @@ da=GENERELT
 ru=ОБЩЕЕ
 uk=ЗАГАЛЬНЕ
 zh=通用
-ar=عام
 
 en=Dead guards go limp at once, no death animation.
 fr=Les gardes morts s'effondrent aussitôt, sans animation de mort.
@@ -181,7 +169,6 @@ da=Døde vagter bliver straks slappe, uden dødsanimation.
 ru=Убитые охранники сразу обмякают, без анимации смерти.
 uk=Мертві охоронці одразу обм’якають, без анімації смерті.
 zh=守卫死亡后立即瘫软，无死亡动画。
-ar=يرتخي الحراس القتلى فورا بلا حركة موت.
 
 en=TAKEDOWNS TOO
 fr=NEUTRALISATIONS AUSSI
@@ -195,7 +182,6 @@ da=OGSÅ NEDKÆMPNINGER
 ru=И ПРИ РУКОПАШНЫХ
 uk=І ДЛЯ РУКОПАШНИХ
 zh=制服也生效
-ar=الإسقاطات أيضا
 
 en=Also ragdoll at once on melee takedowns. Can cut the takedown animation.
 fr=Ragdoll immédiat aussi lors des neutralisations au corps à corps. Peut couper l'animation.
@@ -209,7 +195,6 @@ da=Også straks ragdoll ved nærkampsnedkæmpninger. Kan afbryde nedkæmpningsan
 ru=Рэгдолл сразу и при рукопашных атаках. Может обрывать их анимацию.
 uk=Регдол одразу й під час рукопашних атак. Може обривати їхню анімацію.
 zh=近身制服时也立即变为布娃娃。可能打断制服动画。
-ar=ارتخاء فوري في إسقاطات الالتحام أيضا. قد يقطع حركة الإسقاط.
 
 en=CIVILIANS TOO
 fr=CIVILS AUSSI
@@ -223,7 +208,6 @@ da=OGSÅ CIVILE
 ru=И МИРНЫЕ ЖИТЕЛИ
 uk=І ЦИВІЛЬНІ
 zh=平民也生效
-ar=المدنيون أيضا
 
 en=Civilians also ragdoll at once.
 fr=Les civils passent aussi aussitôt en ragdoll.
@@ -237,7 +221,6 @@ da=Civile bliver også straks til ragdoll.
 ru=Мирные жители тоже сразу обмякают.
 uk=Цивільні теж одразу переходять у регдол.
 zh=平民也立即变为布娃娃。
-ar=يرتخي المدنيون فورا أيضا.
 
 en=DELAY
 fr=DÉLAI
@@ -251,7 +234,6 @@ da=FORSINKELSE
 ru=ЗАДЕРЖКА
 uk=ЗАТРИМКА
 zh=延迟
-ar=التأخير
 
 en=NONE
 fr=AUCUN
@@ -265,7 +247,6 @@ da=INGEN
 ru=НЕТ
 uk=НЕМАЄ
 zh=无
-ar=بلا
 
 en=How much of the death animation plays first.
 fr=Part de l'animation de mort jouée avant.
@@ -279,7 +260,6 @@ da=Hvor meget af dødsanimationen der afspilles først.
 ru=Какая часть анимации смерти проигрывается сначала.
 uk=Яка частина анімації смерті програється спершу.
 zh=先播放多少死亡动画。
-ar=مقدار ما يعرض من حركة الموت أولا.
 
 en=NO HIT IMPULSE
 fr=SANS POUSSÉE DES COUPS
@@ -293,7 +273,6 @@ da=INGEN TRÆFIMPULS
 ru=БЕЗ ИМПУЛЬСА ПОПАДАНИЙ
 uk=БЕЗ ІМПУЛЬСУ ВЛУЧАНЬ
 zh=无击中推力
-ar=بلا دفع الإصابة
 
 en=Bullets and hits no longer push bodies.
 fr=Balles et coups ne poussent plus les corps.
@@ -307,7 +286,6 @@ da=Kugler og slag skubber ikke længere lig.
 ru=Пули и удары больше не толкают тела.
 uk=Кулі й удари більше не штовхають тіла.
 zh=子弹和击打不再推动尸体。
-ar=لم يعد الرصاص والضربات يدفعان الجثث.
 
 en=KEEP EXPLOSIONS
 fr=GARDER LES EXPLOSIONS
@@ -321,7 +299,6 @@ da=BEHOLD EKSPLOSIONER
 ru=ОСТАВИТЬ ВЗРЫВЫ
 uk=ЗАЛИШИТИ ВИБУХИ
 zh=保留爆炸
-ar=إبقاء الانفجارات
 
 en=Explosions still throw bodies.
 fr=Les explosions projettent encore les corps.
@@ -335,7 +312,6 @@ da=Eksplosioner kaster stadig lig.
 ru=Взрывы по-прежнему отбрасывают тела.
 uk=Вибухи, як і раніше, відкидають тіла.
 zh=爆炸仍会抛飞尸体。
-ar=تبقى الانفجارات تقذف الجثث.
 
 en=IMPULSE TOGGLE KEY
 fr=TOUCHE BASCULE POUSSÉE
@@ -349,7 +325,6 @@ da=TAST: SKIFT IMPULS
 ru=КЛАВИША ИМПУЛЬСА
 uk=КЛАВІША ІМПУЛЬСУ
 zh=推力切换键
-ar=مفتاح تبديل الدفع
 
 en=Press in game to switch NO HIT IMPULSE on or off.
 fr=En jeu, active ou désactive SANS POUSSÉE DES COUPS.
@@ -363,7 +338,6 @@ da=Tryk i spillet for at slå INGEN TRÆFIMPULS til eller fra.
 ru=Нажмите в игре, чтобы включить или выключить «БЕЗ ИМПУЛЬСА ПОПАДАНИЙ».
 uk=Натисніть у грі, щоб увімкнути чи вимкнути БЕЗ ІМПУЛЬСУ ВЛУЧАНЬ.
 zh=游戏中按下以开关“无击中推力”。
-ar=اضغط أثناء اللعب لتشغيل بلا دفع الإصابة أو إيقافه.
 
 en=FALL SPEED
 fr=VITESSE DE CHUTE
@@ -377,7 +351,6 @@ da=FALDHASTIGHED
 ru=СКОРОСТЬ ПАДЕНИЯ
 uk=ШВИДКІСТЬ ПАДІННЯ
 zh=下落速度
-ar=سرعة السقوط
 
 en=How fast dead bodies fall. 100 = the game, 65 = real gravity.
 fr=Vitesse de chute des corps. 100 = le jeu, 65 = gravité réelle.
@@ -391,7 +364,6 @@ da=Hvor hurtigt lig falder. 100 = spillet, 65 = ægte tyngdekraft.
 ru=Как быстро падают тела. 100 = как в игре, 65 = реальная гравитация.
 uk=Як швидко падають мертві тіла. 100 = як у грі, 65 = справжня гравітація.
 zh=尸体下落的速度。100 = 原版，65 = 真实重力。
-ar=سرعة سقوط الجثث. 100 = اللعبة، 65 = جاذبية حقيقية.
 
 en=BODY DRAG
 fr=FREIN DU CORPS
@@ -405,7 +377,6 @@ da=KROPSMODSTAND
 ru=ТРЕНИЕ ТЕЛА
 uk=ОПІР ТІЛА
 zh=身体阻力
-ar=مقاومة الجسد
 
 en=Higher = bodies slide and tumble less. 0 = the game.
 fr=Plus haut = les corps glissent et roulent moins. 0 = le jeu.
@@ -419,7 +390,6 @@ da=Højere = lig glider og tumler mindre. 0 = spillet.
 ru=Выше = тела меньше скользят и кувыркаются. 0 = как в игре.
 uk=Більше = тіла менше ковзають і перекидаються. 0 = як у грі.
 zh=越高 = 尸体滑动和翻滚越少。0 = 原版。
-ar=أعلى = انزلاق وتدحرج أقل للجثث. 0 = اللعبة.
 
 en=LIMB DRAG
 fr=FREIN DES MEMBRES
@@ -433,7 +403,6 @@ da=LEMMEMODSTAND
 ru=ТРЕНИЕ КОНЕЧНОСТЕЙ
 uk=ОПІР КІНЦІВОК
 zh=肢体阻力
-ar=مقاومة الأطراف
 
 en=Higher = limbs flail less. 0 = the game.
 fr=Plus haut = les membres gesticulent moins. 0 = le jeu.
@@ -447,7 +416,6 @@ da=Højere = lemmer slingrer mindre. 0 = spillet.
 ru=Выше = конечности меньше болтаются. 0 = как в игре.
 uk=Більше = кінцівки менше метляються. 0 = як у грі.
 zh=越高 = 肢体乱甩越少。0 = 原版。
-ar=أعلى = تخبط أقل للأطراف. 0 = اللعبة.
 
 en=WEIGHT
 fr=POIDS
@@ -461,7 +429,6 @@ da=VÆGT
 ru=ВЕС
 uk=ВАГА
 zh=重量
-ar=الوزن
 
 en=Heavier bodies are pushed less by hits. 100 = the game.
 fr=Les corps plus lourds sont moins poussés par les coups. 100 = le jeu.
@@ -475,7 +442,6 @@ da=Tungere lig skubbes mindre af træffere. 100 = spillet.
 ru=Тяжелые тела меньше сдвигаются от ударов. 100 = как в игре.
 uk=Важчі тіла менше зсуваються від ударів. 100 = як у грі.
 zh=尸体越重，受击时被推动越少。100 = 原版。
-ar=الجثث الأثقل تدفعها الضربات أقل. 100 = اللعبة.
 
 en=ALLOW IN CO-OP
 fr=AUTORISER EN COOP
@@ -489,7 +455,6 @@ da=TILLAD I CO-OP
 ru=РАЗРЕШИТЬ В КООПЕРАТИВЕ
 uk=ДОЗВОЛИТИ В КООПЕРАТИВІ
 zh=合作中允许
-ar=السماح في التعاوني
 
 en=Work online too. Can break the co-op session.
 fr=Actif aussi en ligne. Peut perturber la session coop.
@@ -503,4 +468,3 @@ da=Virker også online. Kan ødelægge co-op-sessionen.
 ru=Работает и по сети. Может нарушить кооперативную сессию.
 uk=Працює і в онлайн-грі. Може порушити кооперативну сесію.
 zh=联机时也生效。可能导致合作会话出错。
-ar=يعمل عبر الإنترنت أيضا. قد يفسد جلسة التعاوني.
