@@ -1,4 +1,5 @@
-// ConvictionRagdoll - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe 1.04).
+// ConvictionRagdoll - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe:
+// retail 1.04 and the Ubisoft Connect 2015 build; any other build is left alone).
 //
 //   InstantRagdoll   a guard or civilian who dies goes limp at once instead of playing his death animation.
 //   NoHitImpulse     bullets (and other hits) no longer push bodies or make living guards flinch physically.
@@ -41,6 +42,7 @@
 // the limp switch and the physics feel runs once per engine tick, and in a networked session every engine tick
 // is one fixed sim step (dt = 1 / step frequency, see notes/coop-netcode.md), so both PCs apply the same drag.
 // Every address is checked against its expected bytes first; on any mismatch nothing is patched.
+// The addresses in these comments are retail 1.04; the Ubisoft Connect ones are in the tables below.
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -65,27 +67,28 @@ using scc::PatchSlot;
 namespace {
 
 // ---------------------------------------------------------------------------------------------
-// Game addresses (Conviction_game.exe, image base 0x400000, no ASLR)
+// Game addresses (Conviction_game.exe, image base 0x400000, no ASLR): scc::VA(retail 1.04, Ubisoft
+// Connect 2015), 0 on any other build (Install refuses it).
 // ---------------------------------------------------------------------------------------------
-constexpr DWORD VT_AnimModel = 0x010DAB54;      // CSCAnimModel
+const DWORD VT_AnimModel = scc::VA(0x010DAB54, 0x010DABF4);      // CSCAnimModel
 constexpr DWORD SLOT_AnimTick = 0x4C;           // void __thiscall(model, double time, double dt), ret 0x10
-constexpr DWORD FN_AnimTick = 0x0083CB7D;
-constexpr DWORD VT_AIPawn = 0x00FFDB2C;         // AEAIPawn
-constexpr DWORD VT_CitizenPawn = 0x00FFE284;    // AEAICitizenPawn
+const DWORD FN_AnimTick = scc::VA(0x0083CB7D, 0x0083CD34);
+const DWORD VT_AIPawn = scc::VA(0x00FFDB2C, 0x00FFDB64);         // AEAIPawn
+const DWORD VT_CitizenPawn = scc::VA(0x00FFE284, 0x00FFE2BC);    // AEAICitizenPawn
 constexpr DWORD SLOT_OnKilled = 0x624;          // void __thiscall(pawn, killer, int damageType, char, int), ret 0x10
-constexpr DWORD FN_AIOnKilled = 0x004C217D;
+const DWORD FN_AIOnKilled = scc::VA(0x004C217D, 0x004C257A);
 constexpr DWORD SLOT_HitImpulse = 0x67C;        // void __thiscall(pawn, HitRecord*), ret 4
-constexpr DWORD FN_HitImpulse = 0x00556FAD;
+const DWORD FN_HitImpulse = scc::VA(0x00556FAD, 0x00557679);
 constexpr DWORD SLOT_GetRagdollMode = 0x184;    // int __thiscall(actor)
 constexpr DWORD SLOT_SetRagdollMode = 0x188;    // void __thiscall(actor, int mode), ret 4
-constexpr DWORD FN_AISetRagdollMode = 0x004BF422;
-constexpr DWORD FN_GetRagdollMode = 0x007EAED1;
-constexpr DWORD FN_SetRagdollMode = 0x007EC83E;
-constexpr DWORD FN_MotorFade = 0x0084D8E8;      // void __thiscall(ragdoll, int chan, float time, float target, int body, int rec), ret 0x14
-constexpr DWORD FN_SyncToRagdoll = 0x007EC085;  // void __thiscall(actor)
-constexpr DWORD FN_MoveRagdollRequest = 0x007FF396;  // checked only (layout reference)
-constexpr DWORD G_NetSession = 0x0142DFC4;      // != 0: networked lockstep session
-constexpr DWORD G_HavokGravityZ = 0x01282360;   // float -15.0, world cinfo gravity z (m/s^2)
+const DWORD FN_AISetRagdollMode = scc::VA(0x004BF422, 0x004BF81F);
+const DWORD FN_GetRagdollMode = scc::VA(0x007EAED1, 0x007EB39E);
+const DWORD FN_SetRagdollMode = scc::VA(0x007EC83E, 0x007ECD0B);
+const DWORD FN_MotorFade = scc::VA(0x0084D8E8, 0x0084DB89);      // void __thiscall(ragdoll, int chan, float time, float target, int body, int rec), ret 0x14
+const DWORD FN_SyncToRagdoll = scc::VA(0x007EC085, 0x007EC552);  // void __thiscall(actor)
+const DWORD FN_MoveRagdollRequest = scc::VA(0x007FF396, 0x007FF8DB);  // checked only (layout reference)
+const DWORD G_NetSession = scc::VA(0x0142DFC4, 0x0142F084);      // != 0: networked lockstep session
+const DWORD G_HavokGravityZ = scc::VA(0x01282360, 0x01283400);   // float -15.0, world cinfo gravity z (m/s^2)
 constexpr DWORD RAG_Bodies = 0xA0;              // {hkRigidBody*, ?} x count
 constexpr DWORD RAG_BodyCount = 0xA4;
 constexpr DWORD BODY_Island = 0x94;
@@ -110,29 +113,38 @@ constexpr DWORD LI_TimeSeconds = 0x688;
 constexpr int DMG_Melee = 2;
 constexpr int MODE_Keyframed = 1, MODE_Powered = 2, MODE_Limp = 3;
 
+// hex: the retail 1.04 bytes; ubiHex: the Ubisoft Connect bytes where they differ (a call's rel32, a
+// constant's address), null = the same bytes.
 struct Sig {
     DWORD va;
     const char* hex;
     const char* what;
+    const char* ubiHex;
 };
+const char* SigHex(const Sig& s) {
+    return scc::GameBuild() == scc::BUILD_UBI2015 && s.ubiHex ? s.ubiHex : s.hex;
+}
 const Sig kSigs[] = {
-    {FN_AnimTick, "55 8B EC 83 E4 F0 B8 E4 18 00 00 E8 03 F5 57 00 53 56 8B D9 57 8B BB 68 0C 00 00", "CSCAnimModel tick"},
+    {FN_AnimTick, "55 8B EC 83 E4 F0 B8 E4 18 00 00 E8 03 F5 57 00 53 56 8B D9 57 8B BB 68 0C 00 00", "CSCAnimModel tick",
+     "55 8B EC 83 E4 F0 B8 E4 18 00 00 E8 BC F3 57 00 53 56 8B D9 57 8B BB 68 0C 00 00"},
     // tick: the clip-end limp switch this plugin reproduces (pawn +0xC68, flag +0xC7E, mode 3, motor fade, sync)
-    {0x0083CD94, "8B 8B 68 0C 00 00 C6 83 7E 0C 00 00 00 8B 01 6A 03 FF 90 88 01 00 00 D9 05 3C 00 0E 01 6A 00 6A FF 51 51 D9 5C 24 04 8B CE D9 05 28 DC F3 00 D9 1C 24 6A 00 E8 1B 0B 01 00 8B 8B 68 0C 00 00 E8 AD F2 FA FF", "tick limp switch"},
+    {scc::VA(0x0083CD94, 0x0083CF4B), "8B 8B 68 0C 00 00 C6 83 7E 0C 00 00 00 8B 01 6A 03 FF 90 88 01 00 00 D9 05 3C 00 0E 01 6A 00 6A FF 51 51 D9 5C 24 04 8B CE D9 05 28 DC F3 00 D9 1C 24 6A 00 E8 1B 0B 01 00 8B 8B 68 0C 00 00 E8 AD F2 FA FF", "tick limp switch",
+     "8B 8B 68 0C 00 00 C6 83 7E 0C 00 00 00 8B 01 6A 03 FF 90 88 01 00 00 D9 05 FC 12 08 01 6A 00 6A FF 51 51 D9 5C 24 04 8B CE D9 05 3C 37 08 01 D9 1C 24 6A 00 E8 05 0C 01 00 8B 8B 68 0C 00 00 E8 C3 F5 FA FF"},
     // move model ragdoll request 3: powered first (mode 2, +0xB45 = 1, +0xC7E = 1)
-    {0x007FF454, "8B 8E EC 14 00 00 8B 01 6A 02 FF 90 88 01 00 00 8B 86 80 00 00 00 C6 80 45 0B 00 00 01 8B 86 80 00 00 00 C6 80 7E 0C 00 00 01", "move model powered request"},
+    {scc::VA(0x007FF454, 0x007FF999), "8B 8E EC 14 00 00 8B 01 6A 02 FF 90 88 01 00 00 8B 86 80 00 00 00 C6 80 45 0B 00 00 01 8B 86 80 00 00 00 C6 80 7E 0C 00 00 01", "move model powered request"},
     {FN_AIOnKilled, "55 8B EC 53 8B D9 8D 83 24 0C 00 00 83 38 00 56", "AEAIPawn::OnKilled"},
-    {FN_HitImpulse, "55 8B EC 83 EC 2C F3 0F 10 05 C4 D3 0D 01 53 56 8B 75 08 8B 46 18 57 8B", "AEPawn hit impulse"},
+    {FN_HitImpulse, "55 8B EC 83 EC 2C F3 0F 10 05 C4 D3 0D 01 53 56 8B 75 08 8B 46 18 57 8B", "AEPawn hit impulse",
+     "55 8B EC 83 EC 2C F3 0F 10 05 08 A7 F3 00 53 56 8B 75 08 8B 46 18 57 8B"},
     {FN_AISetRagdollMode, "56 8B F1 8B 06 FF 90 84 01 00 00 FF 74 24 08 8B", "AEAIPawn::SetRagdollMode"},
     {FN_GetRagdollMode, "56 8D B1 9C 02 00 00 83 3E 00 74 1A 8B 0E 8B 01", "AActor::GetRagdollMode"},
     {FN_SetRagdollMode, "55 8B EC 0F 57 C0 83 EC 0C 53 56 8B D9 8B 8B 9C 02 00 00 57 33 FF 3B CF", "AActor::SetRagdollMode"},
     {FN_MotorFade, "55 8B EC 56 57 8B 7D 14 83 FF FF 8B F1 75 33 33 FF 39 BE A4 00 00 00 0F", "URagdoll motor fade"},
     {FN_SyncToRagdoll, "55 8B EC 83 EC 3C 53 56 8B D9 BE 00 00 00 02 85 73 70 75 0D 83 BB C0 02", "actor sync to ragdoll"},
     // hkRigidBody getMass (motion +0xDC = body +0x17C) and activation state (island +0x94, +0x28)
-    {0x0094F820, "51 D9 81 DC 00 00 00", "hkMotion getMass"},
-    {0x0093F880, "8B 81 94 00 00 00 85 C0 75 0A", "hkEntity activation state"},
+    {scc::VA(0x0094F820, 0x0094FE60), "51 D9 81 DC 00 00 00", "hkMotion getMass"},
+    {scc::VA(0x0093F880, 0x0093FF00), "8B 81 94 00 00 00 85 C0 75 0A", "hkEntity activation state"},
     // hit impulse: impulse int +0x14 (x 270) and kind +1 == 3 cap
-    {0x00557009, "80 7E 01 03 F3 0F 2A 4E 14", "hit impulse: kind +1 == 3, impulse +0x14"},
+    {scc::VA(0x00557009, 0x005576D5), "80 7E 01 03 F3 0F 2A 4E 14", "hit impulse: kind +1 == 3, impulse +0x14"},
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -533,13 +545,19 @@ int g_verified = 0;  // 0 not checked, 1 ok, -1 unsupported build
 bool Install() {
     if (g_verified) return g_verified > 0 && InstallHooks();
     g_verified = -1;
+    int build = scc::GameBuild();
+    Log("Game build: %s", scc::BuildName(build));
+    if (build == scc::BUILD_UNKNOWN) {
+        Log("Not available on this build");
+        return false;
+    }
     if (GetModuleHandleA(nullptr) != reinterpret_cast<HMODULE>(0x400000)) {
         Log("Unexpected image base; disabled");
         return false;
     }
     bool ok = true;
     for (const Sig& s : kSigs)
-        if (!CheckBytes(s.va, s.hex)) {
+        if (!CheckBytes(s.va, SigHex(s))) {
             Log("Signature mismatch at %08lX (%s)", s.va, s.what);
             ok = false;
         }
