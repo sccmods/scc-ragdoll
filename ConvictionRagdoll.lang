@@ -1,0 +1,470 @@
+# ConvictionRagdoll: the INI's ;@ text in every language the mod manager offers. UTF-8.
+# One group per English text (en=...), then each language. check-ini lists what is missing.
+
+en=INSTANT RAGDOLL
+fr=RAGDOLL INSTANTANÉ
+it=RAGDOLL ISTANTANEO
+de=SOFORT-RAGDOLL
+es=RAGDOLL INSTANTÁNEO
+nb=UMIDDELBAR RAGDOLL
+nl=DIRECTE RAGDOLL
+sv=DIREKT RAGDOLL
+da=ØJEBLIKKELIG RAGDOLL
+ru=РЭГДОЛЛ СРАЗУ
+uk=МИТТЄВИЙ РЕГДОЛ
+zh=即时布娃娃
+
+en=Guards go limp the moment they die. Optionally no bullet push.
+fr=Les gardes s'effondrent dès leur mort. En option, sans poussée des balles.
+it=Le guardie si afflosciano appena muoiono. A scelta senza spinta dei proiettili.
+de=Wachen erschlaffen im Moment ihres Todes. Optional ohne Kugelstoß.
+es=Los guardias se desploman en cuanto mueren. Opcionalmente, sin empuje de las balas.
+nb=Vakter blir slappe i det øyeblikket de dør. Valgfritt: uten kuledytt.
+nl=Bewakers worden slap zodra ze sterven. Optioneel zonder kogelduw.
+sv=Vakter blir slappa i samma ögonblick som de dör. Valfritt: inga kulknuffar.
+da=Vagter bliver slappe i det øjeblik, de dør. Valgfrit uden skub fra kugler.
+ru=Охранники обмякают в момент смерти. По желанию пули не толкают тела.
+uk=Охоронці обм’якають у мить смерті. За бажанням — без поштовху від куль.
+zh=守卫死亡瞬间即瘫软。可选关闭子弹推力。
+
+en=REALISTIC
+fr=RÉALISTE
+it=REALISTICO
+de=REALISTISCH
+es=REALISTA
+nb=REALISTISK
+nl=REALISTISCH
+sv=REALISTISK
+da=REALISTISK
+ru=РЕАЛИЗМ
+uk=РЕАЛІЗМ
+zh=写实
+
+en=Bodies drop at real gravity, no bullet push.
+fr=Les corps tombent à la gravité réelle, sans poussée des balles.
+it=I corpi cadono con la gravità reale, senza spinta dei proiettili.
+de=Leichen fallen mit echter Schwerkraft, kein Kugelstoß.
+es=Los cuerpos caen con gravedad real, sin empuje de las balas.
+nb=Lik faller med ekte tyngdekraft, uten kuledytt.
+nl=Lichamen vallen met echte zwaartekracht, zonder kogelduw.
+sv=Kroppar faller med verklig gravitation, inga kulknuffar.
+da=Lig falder med ægte tyngdekraft, uden skub fra kugler.
+ru=Тела падают с реальной гравитацией, пули их не толкают.
+uk=Тіла падають зі справжньою гравітацією, без поштовху від куль.
+zh=尸体按真实重力倒下，无子弹推力。
+
+en=DEAD WEIGHT
+fr=POIDS MORT
+it=PESO MORTO
+de=TOTES GEWICHT
+es=PESO MUERTO
+nb=DØDVEKT
+nl=DOOD GEWICHT
+sv=DÖDVIKT
+da=DØDVÆGT
+ru=МЕРТВЫЙ ГРУЗ
+uk=МЕРТВА ВАГА
+zh=沉重
+
+en=Heavier still: bodies barely slide or flail.
+fr=Encore plus lourd : les corps glissent et gesticulent à peine.
+it=Ancora più pesanti: i corpi scivolano e si agitano appena.
+de=Noch schwerer: Leichen rutschen und schlenkern kaum.
+es=Aún más pesados: los cuerpos apenas se deslizan o se agitan.
+nb=Enda tyngre: lik glir og slenger knapt.
+nl=Nog zwaarder: lichamen glijden of zwaaien nauwelijks.
+sv=Ännu tyngre: kroppar glider eller sprattlar knappt.
+da=Endnu tungere: lig glider og slingrer knap.
+ru=Еще тяжелее: тела почти не скользят и не болтаются.
+uk=Ще важче: тіла ледве ковзають і майже не метляються.
+zh=更加沉重：尸体几乎不滑动或乱甩。
+
+en=GAME PHYSICS
+fr=PHYSIQUE DU JEU
+it=FISICA DEL GIOCO
+de=SPIELPHYSIK
+es=FÍSICA DEL JUEGO
+nb=SPILLFYSIKK
+nl=GAMEFYSICA
+sv=SPELETS FYSIK
+da=SPILLETS FYSIK
+ru=ФИЗИКА ИГРЫ
+uk=ФІЗИКА ГРИ
+zh=游戏物理
+
+en=Instant ragdoll only. Bullets push bodies as in the game.
+fr=Ragdoll instantané seul. Les balles poussent les corps comme dans le jeu.
+it=Solo ragdoll istantaneo. I proiettili spingono i corpi come nel gioco.
+de=Nur Sofort-Ragdoll. Kugeln stoßen Leichen wie im Spiel.
+es=Solo ragdoll instantáneo. Las balas empujan los cuerpos como en el juego.
+nb=Bare umiddelbar ragdoll. Kuler dytter lik som i spillet.
+nl=Alleen directe ragdoll. Kogels duwen lichamen zoals in de game.
+sv=Bara direkt ragdoll. Kulor knuffar kroppar som i spelet.
+da=Kun øjeblikkelig ragdoll. Kugler skubber lig som i spillet.
+ru=Только мгновенный рэгдолл. Пули толкают тела как в игре.
+uk=Лише миттєвий регдол. Кулі штовхають тіла, як у грі.
+zh=仅即时布娃娃。子弹推动尸体与原版相同。
+
+en=DEATH
+fr=MORT
+it=MORTE
+de=TOD
+es=MUERTE
+nb=DØD
+nl=DOOD
+sv=DÖD
+da=DØD
+ru=СМЕРТЬ
+uk=СМЕРТЬ
+zh=死亡
+
+en=IMPACTS
+fr=IMPACTS
+it=IMPATTI
+de=TREFFER
+es=IMPACTOS
+nb=TREFF
+nl=INSLAGEN
+sv=TRÄFFAR
+da=NEDSLAG
+ru=ПОПАДАНИЯ
+uk=ВЛУЧАННЯ
+zh=冲击
+
+en=BODY PHYSICS
+fr=PHYSIQUE DES CORPS
+it=FISICA DEI CORPI
+de=LEICHENPHYSIK
+es=FÍSICA DE CUERPOS
+nb=LIKFYSIKK
+nl=LICHAAMSFYSICA
+sv=KROPPSFYSIK
+da=LIGFYSIK
+ru=ФИЗИКА ТЕЛ
+uk=ФІЗИКА ТІЛ
+zh=尸体物理
+
+en=GENERAL
+fr=GÉNÉRAL
+it=GENERALE
+de=ALLGEMEIN
+es=GENERAL
+nb=GENERELT
+nl=ALGEMEEN
+sv=ALLMÄNT
+da=GENERELT
+ru=ОБЩЕЕ
+uk=ЗАГАЛЬНЕ
+zh=通用
+
+en=Dead guards go limp at once, no death animation.
+fr=Les gardes morts s'effondrent aussitôt, sans animation de mort.
+it=Le guardie morte si afflosciano subito, senza animazione di morte.
+de=Tote Wachen erschlaffen sofort, ohne Todesanimation.
+es=Los guardias muertos se desploman al instante, sin animación de muerte.
+nb=Døde vakter blir slappe med en gang, uten dødsanimasjon.
+nl=Dode bewakers worden meteen slap, zonder stervensanimatie.
+sv=Döda vakter blir slappa direkt, ingen dödsanimation.
+da=Døde vagter bliver straks slappe, uden dødsanimation.
+ru=Убитые охранники сразу обмякают, без анимации смерти.
+uk=Мертві охоронці одразу обм’якають, без анімації смерті.
+zh=守卫死亡后立即瘫软，无死亡动画。
+
+en=TAKEDOWNS TOO
+fr=NEUTRALISATIONS AUSSI
+it=ANCHE ELIMINAZIONI
+de=AUCH ÜBERWÄLTIGUNGEN
+es=TAMBIÉN EN DERRIBOS
+nb=OGSÅ NEDKJEMPINGER
+nl=OOK UITSCHAKELINGEN
+sv=ÄVEN NEDTAGNINGAR
+da=OGSÅ NEDKÆMPNINGER
+ru=И ПРИ РУКОПАШНЫХ
+uk=І ДЛЯ РУКОПАШНИХ
+zh=制服也生效
+
+en=Also ragdoll at once on melee takedowns. Can cut the takedown animation.
+fr=Ragdoll immédiat aussi lors des neutralisations au corps à corps. Peut couper l'animation.
+it=Ragdoll immediato anche nelle eliminazioni corpo a corpo. Può interrompere l'animazione.
+de=Auch bei Nahkampf-Überwältigungen sofort Ragdoll. Kann deren Animation abschneiden.
+es=También ragdoll al instante en los derribos cuerpo a cuerpo. Puede cortar la animación del derribo.
+nb=Også ragdoll med en gang ved nærkampnedkjempinger. Kan kutte nedkjempingsanimasjonen.
+nl=Ook meteen ragdoll bij uitschakelingen van dichtbij. Kan de uitschakelanimatie afbreken.
+sv=Ragdoll direkt även vid närstridsnedtagningar. Kan avbryta nedtagningsanimationen.
+da=Også straks ragdoll ved nærkampsnedkæmpninger. Kan afbryde nedkæmpningsanimationen.
+ru=Рэгдолл сразу и при рукопашных атаках. Может обрывать их анимацию.
+uk=Регдол одразу й під час рукопашних атак. Може обривати їхню анімацію.
+zh=近身制服时也立即变为布娃娃。可能打断制服动画。
+
+en=CIVILIANS TOO
+fr=CIVILS AUSSI
+it=ANCHE CIVILI
+de=AUCH ZIVILISTEN
+es=TAMBIÉN CIVILES
+nb=OGSÅ SIVILE
+nl=OOK BURGERS
+sv=ÄVEN CIVILA
+da=OGSÅ CIVILE
+ru=И МИРНЫЕ ЖИТЕЛИ
+uk=І ЦИВІЛЬНІ
+zh=平民也生效
+
+en=Civilians also ragdoll at once.
+fr=Les civils passent aussi aussitôt en ragdoll.
+it=Ragdoll immediato anche per i civili.
+de=Auch Zivilisten werden sofort zur Ragdoll.
+es=Los civiles también se desploman al instante.
+nb=Sivile får også ragdoll med en gang.
+nl=Ook burgers worden meteen ragdoll.
+sv=Även civila blir ragdoll direkt.
+da=Civile bliver også straks til ragdoll.
+ru=Мирные жители тоже сразу обмякают.
+uk=Цивільні теж одразу переходять у регдол.
+zh=平民也立即变为布娃娃。
+
+en=DELAY
+fr=DÉLAI
+it=RITARDO
+de=VERZÖGERUNG
+es=RETARDO
+nb=FORSINKELSE
+nl=VERTRAGING
+sv=FÖRDRÖJNING
+da=FORSINKELSE
+ru=ЗАДЕРЖКА
+uk=ЗАТРИМКА
+zh=延迟
+
+en=NONE
+fr=AUCUN
+it=NESSUNO
+de=KEINE
+es=NINGUNO
+nb=INGEN
+nl=GEEN
+sv=INGEN
+da=INGEN
+ru=НЕТ
+uk=НЕМАЄ
+zh=无
+
+en=How much of the death animation plays first.
+fr=Part de l'animation de mort jouée avant.
+it=Quanta animazione di morte viene riprodotta prima.
+de=Wie viel der Todesanimation vorher abläuft.
+es=Cuánto de la animación de muerte se reproduce antes.
+nb=Hvor mye av dødsanimasjonen som spilles først.
+nl=Hoeveel van de stervensanimatie eerst speelt.
+sv=Hur mycket av dödsanimationen som spelas först.
+da=Hvor meget af dødsanimationen der afspilles først.
+ru=Какая часть анимации смерти проигрывается сначала.
+uk=Яка частина анімації смерті програється спершу.
+zh=先播放多少死亡动画。
+
+en=NO HIT IMPULSE
+fr=SANS POUSSÉE DES COUPS
+it=SENZA SPINTA DEI COLPI
+de=KEIN TREFFERIMPULS
+es=SIN IMPULSO DE IMPACTOS
+nb=INGEN TREFFIMPULS
+nl=GEEN TREFFERDUW
+sv=INGEN TRÄFFIMPULS
+da=INGEN TRÆFIMPULS
+ru=БЕЗ ИМПУЛЬСА ПОПАДАНИЙ
+uk=БЕЗ ІМПУЛЬСУ ВЛУЧАНЬ
+zh=无击中推力
+
+en=Bullets and hits no longer push bodies.
+fr=Balles et coups ne poussent plus les corps.
+it=Proiettili e colpi non spingono più i corpi.
+de=Kugeln und Treffer stoßen Leichen nicht mehr.
+es=Las balas y los golpes ya no empujan los cuerpos.
+nb=Kuler og slag dytter ikke lenger lik.
+nl=Kogels en klappen duwen lichamen niet meer.
+sv=Kulor och slag knuffar inte längre kroppar.
+da=Kugler og slag skubber ikke længere lig.
+ru=Пули и удары больше не толкают тела.
+uk=Кулі й удари більше не штовхають тіла.
+zh=子弹和击打不再推动尸体。
+
+en=KEEP EXPLOSIONS
+fr=GARDER LES EXPLOSIONS
+it=MANTIENI ESPLOSIONI
+de=EXPLOSIONEN BEHALTEN
+es=MANTENER EXPLOSIONES
+nb=BEHOLD EKSPLOSJONER
+nl=EXPLOSIES BEHOUDEN
+sv=BEHÅLL EXPLOSIONER
+da=BEHOLD EKSPLOSIONER
+ru=ОСТАВИТЬ ВЗРЫВЫ
+uk=ЗАЛИШИТИ ВИБУХИ
+zh=保留爆炸
+
+en=Explosions still throw bodies.
+fr=Les explosions projettent encore les corps.
+it=Le esplosioni sbalzano ancora i corpi.
+de=Explosionen schleudern Leichen weiterhin.
+es=Las explosiones siguen lanzando los cuerpos.
+nb=Eksplosjoner kaster fortsatt lik.
+nl=Explosies slingeren lichamen nog weg.
+sv=Explosioner kastar fortfarande kroppar.
+da=Eksplosioner kaster stadig lig.
+ru=Взрывы по-прежнему отбрасывают тела.
+uk=Вибухи, як і раніше, відкидають тіла.
+zh=爆炸仍会抛飞尸体。
+
+en=IMPULSE TOGGLE KEY
+fr=TOUCHE BASCULE POUSSÉE
+it=TASTO ATTIVA SPINTA
+de=TASTE: TREFFERIMPULS
+es=TECLA ALTERNAR IMPULSO
+nb=IMPULS AV/PÅ-TAST
+nl=TOETS TREFFERDUW AAN/UIT
+sv=TANGENT: VÄXLA IMPULS
+da=TAST: SKIFT IMPULS
+ru=КЛАВИША ИМПУЛЬСА
+uk=КЛАВІША ІМПУЛЬСУ
+zh=推力切换键
+
+en=Press in game to switch NO HIT IMPULSE on or off.
+fr=En jeu, active ou désactive SANS POUSSÉE DES COUPS.
+it=Premi in gioco per attivare o disattivare SENZA SPINTA DEI COLPI.
+de=Im Spiel drücken, um KEIN TREFFERIMPULS ein- oder auszuschalten.
+es=Púlsala en la partida para activar o desactivar SIN IMPULSO DE IMPACTOS.
+nb=Trykk i spillet for å slå INGEN TREFFIMPULS av eller på.
+nl=Druk in de game om GEEN TREFFERDUW aan of uit te zetten.
+sv=Tryck i spelet för att slå på eller av INGEN TRÄFFIMPULS.
+da=Tryk i spillet for at slå INGEN TRÆFIMPULS til eller fra.
+ru=Нажмите в игре, чтобы включить или выключить «БЕЗ ИМПУЛЬСА ПОПАДАНИЙ».
+uk=Натисніть у грі, щоб увімкнути чи вимкнути БЕЗ ІМПУЛЬСУ ВЛУЧАНЬ.
+zh=游戏中按下以开关“无击中推力”。
+
+en=FALL SPEED
+fr=VITESSE DE CHUTE
+it=VELOCITÀ DI CADUTA
+de=FALLTEMPO
+es=VELOCIDAD DE CAÍDA
+nb=FALLHASTIGHET
+nl=VALSNELHEID
+sv=FALLHASTIGHET
+da=FALDHASTIGHED
+ru=СКОРОСТЬ ПАДЕНИЯ
+uk=ШВИДКІСТЬ ПАДІННЯ
+zh=下落速度
+
+en=How fast dead bodies fall. 100 = the game, 65 = real gravity.
+fr=Vitesse de chute des corps. 100 = le jeu, 65 = gravité réelle.
+it=Velocità di caduta dei corpi. 100 = gioco, 65 = gravità reale.
+de=Wie schnell Leichen fallen. 100 = Spiel, 65 = echte Schwerkraft.
+es=Velocidad a la que caen los cuerpos. 100 = la del juego, 65 = gravedad real.
+nb=Hvor fort lik faller. 100 = spillet, 65 = ekte tyngdekraft.
+nl=Hoe snel dode lichamen vallen. 100 = de game, 65 = echte zwaartekracht.
+sv=Hur snabbt döda kroppar faller. 100 = spelet, 65 = verklig gravitation.
+da=Hvor hurtigt lig falder. 100 = spillet, 65 = ægte tyngdekraft.
+ru=Как быстро падают тела. 100 = как в игре, 65 = реальная гравитация.
+uk=Як швидко падають мертві тіла. 100 = як у грі, 65 = справжня гравітація.
+zh=尸体下落的速度。100 = 原版，65 = 真实重力。
+
+en=BODY DRAG
+fr=FREIN DU CORPS
+it=ATTRITO CORPO
+de=KÖRPERWIDERSTAND
+es=ROCE DEL CUERPO
+nb=KROPPSMOTSTAND
+nl=WEERSTAND LICHAAM
+sv=KROPPSMOTSTÅND
+da=KROPSMODSTAND
+ru=ТРЕНИЕ ТЕЛА
+uk=ОПІР ТІЛА
+zh=身体阻力
+
+en=Higher = bodies slide and tumble less. 0 = the game.
+fr=Plus haut = les corps glissent et roulent moins. 0 = le jeu.
+it=Più alto = i corpi scivolano e rotolano meno. 0 = gioco.
+de=Höher = Leichen rutschen und rollen weniger. 0 = Spiel.
+es=Más alto = los cuerpos se deslizan y ruedan menos. 0 = el juego.
+nb=Høyere = lik glir og ruller mindre. 0 = spillet.
+nl=Hoger = lichamen glijden en tuimelen minder. 0 = de game.
+sv=Högre = kroppar glider och rullar mindre. 0 = spelet.
+da=Højere = lig glider og tumler mindre. 0 = spillet.
+ru=Выше = тела меньше скользят и кувыркаются. 0 = как в игре.
+uk=Більше = тіла менше ковзають і перекидаються. 0 = як у грі.
+zh=越高 = 尸体滑动和翻滚越少。0 = 原版。
+
+en=LIMB DRAG
+fr=FREIN DES MEMBRES
+it=ATTRITO ARTI
+de=GLIEDERWIDERSTAND
+es=ROCE DE MIEMBROS
+nb=LEMMOTSTAND
+nl=WEERSTAND LEDEMATEN
+sv=LEMMOTSTÅND
+da=LEMMEMODSTAND
+ru=ТРЕНИЕ КОНЕЧНОСТЕЙ
+uk=ОПІР КІНЦІВОК
+zh=肢体阻力
+
+en=Higher = limbs flail less. 0 = the game.
+fr=Plus haut = les membres gesticulent moins. 0 = le jeu.
+it=Più alto = gli arti si agitano meno. 0 = gioco.
+de=Höher = Gliedmaßen schlenkern weniger. 0 = Spiel.
+es=Más alto = las extremidades se agitan menos. 0 = el juego.
+nb=Høyere = armer og bein slenger mindre. 0 = spillet.
+nl=Hoger = ledematen zwaaien minder. 0 = de game.
+sv=Högre = lemmar sprattlar mindre. 0 = spelet.
+da=Højere = lemmer slingrer mindre. 0 = spillet.
+ru=Выше = конечности меньше болтаются. 0 = как в игре.
+uk=Більше = кінцівки менше метляються. 0 = як у грі.
+zh=越高 = 肢体乱甩越少。0 = 原版。
+
+en=WEIGHT
+fr=POIDS
+it=PESO
+de=GEWICHT
+es=PESO
+nb=VEKT
+nl=GEWICHT
+sv=VIKT
+da=VÆGT
+ru=ВЕС
+uk=ВАГА
+zh=重量
+
+en=Heavier bodies are pushed less by hits. 100 = the game.
+fr=Les corps plus lourds sont moins poussés par les coups. 100 = le jeu.
+it=I corpi più pesanti vengono spinti meno dai colpi. 100 = gioco.
+de=Schwerere Leichen werden von Treffern weniger gestoßen. 100 = Spiel.
+es=Los cuerpos más pesados se mueven menos con los golpes. 100 = el juego.
+nb=Tyngre lik dyttes mindre av treff. 100 = spillet.
+nl=Zwaardere lichamen worden minder geduwd door treffers. 100 = de game.
+sv=Tyngre kroppar knuffas mindre av träffar. 100 = spelet.
+da=Tungere lig skubbes mindre af træffere. 100 = spillet.
+ru=Тяжелые тела меньше сдвигаются от ударов. 100 = как в игре.
+uk=Важчі тіла менше зсуваються від ударів. 100 = як у грі.
+zh=尸体越重，受击时被推动越少。100 = 原版。
+
+en=ALLOW IN CO-OP
+fr=AUTORISER EN COOP
+it=CONSENTI IN CO-OP
+de=IM KOOP ERLAUBEN
+es=PERMITIR EN COOPERATIVO
+nb=TILLAT I CO-OP
+nl=TOESTAAN IN COÖP
+sv=TILLÅT I CO-OP
+da=TILLAD I CO-OP
+ru=РАЗРЕШИТЬ В КООПЕРАТИВЕ
+uk=ДОЗВОЛИТИ В КООПЕРАТИВІ
+zh=合作中允许
+
+en=Work online too. Can break the co-op session.
+fr=Actif aussi en ligne. Peut perturber la session coop.
+it=Funziona anche online. Può compromettere la sessione co-op.
+de=Auch online wirken. Kann die Koop-Sitzung stören.
+es=Funciona también en línea. Puede estropear la sesión cooperativa.
+nb=Virker også på nett. Kan ødelegge co-op-økten.
+nl=Werkt ook online. Kan de coöp-sessie verstoren.
+sv=Fungerar även online. Kan förstöra co-op-sessionen.
+da=Virker også online. Kan ødelægge co-op-sessionen.
+ru=Работает и по сети. Может нарушить кооперативную сессию.
+uk=Працює і в онлайн-грі. Може порушити кооперативну сесію.
+zh=联机时也生效。可能导致合作会话出错。
