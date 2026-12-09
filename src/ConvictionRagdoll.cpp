@@ -174,7 +174,7 @@ void LoadConfig() {
     char ini[MAX_PATH], buf[64];
     snprintf(ini, sizeof(ini), "%s\\ConvictionRagdoll.ini", g_dir);
     g_cfg.instant = GetPrivateProfileIntA("Death", "InstantRagdoll", 1, ini) != 0;
-    g_cfg.takedowns = GetPrivateProfileIntA("Death", "Takedowns", 0, ini) != 0;
+    g_cfg.takedowns = GetPrivateProfileIntA("Death", "Takedowns", 1, ini) != 0;
     g_cfg.civilians = GetPrivateProfileIntA("Death", "Civilians", 1, ini) != 0;
     g_cfg.delayMs = GetPrivateProfileIntA("Death", "DelayMs", 0, ini);
     if (g_cfg.delayMs < 0) g_cfg.delayMs = 0;
