@@ -122,7 +122,7 @@ struct Sig {
     const char* ubiHex;
 };
 const char* SigHex(const Sig& s) {
-    return scc::GameBuild() == scc::BUILD_UBI2015 && s.ubiHex ? s.ubiHex : s.hex;
+    return scc::UbiLayout() && s.ubiHex ? s.ubiHex : s.hex;
 }
 const Sig kSigs[] = {
     {FN_AnimTick, "55 8B EC 83 E4 F0 B8 E4 18 00 00 E8 03 F5 57 00 53 56 8B D9 57 8B BB 68 0C 00 00", "CSCAnimModel tick",
